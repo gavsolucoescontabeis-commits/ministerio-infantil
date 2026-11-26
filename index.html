@@ -312,7 +312,7 @@
 <button class="soft" onclick="showKidHome()">Voltar</button></div>
 </section>
 
-<section id="ebd" class="page"><div class="hero"><h2>📚 Escola Bíblica Dominical</h2></div><div class="tabs"><button class="on" onclick="pane('tal',this)">⭐ Talentos</button><button onclick="pane('efin',this)">💰 Financeiro</button><button onclick="pane('rooms',this)">🏫 Salas</button><button onclick="pane('ebdCloseV64',this)">📅 Fechamento</button></div><div id="tal" class="pane open"><div class="card"><div class="row"><div><label>Data</label><input id="td" type="date" onchange="renderTalentTable()"></div><div><label>Sala</label><select id="tr" onchange="talKids()"></select></div><div><label id="talPersonLabel">Criança</label><select id="tk"></select></div></div><button class="soft" onclick="newKid('ebd')">➕ Criança não cadastrada</button><label>Talentos normais</label><div class="quick"><button onclick="tv.value=25">25</button><button onclick="tv.value=10">10</button><button onclick="tv.value=5">5</button></div><div class="row"><div><label>Valor editável (máx. 25)</label><input id="tv" type="number" value="25" max="25"></div><div><label>Extra</label><input id="te" type="number" value="0"></div><div><label>Motivo extra</label><input id="ter"></div></div><div class="row"><div><label>Oferta da criança (R$) — opcional</label><input id="talOfferAmount" type="text" inputmode="decimal" placeholder="Ex.: 5,30" oninput="updateOfferPreviewV61(this,'talOfferPreview')"><p class="small" id="talOfferPreview" role="status">Exemplo: 5,30 representa cinco reais e trinta centavos.</p><p class="small">A oferta é registrada por criança e enviada ao financeiro da EBD para conferência. Não exige permissão de financeiro.</p></div></div><button class="primary" onclick="talSave()">Registrar talentos e oferta</button><div id="talOfferMsg" class="small" role="status"></div></div><div class="card"><div id="talTable"></div><div id="talOfferRoomSummary"></div></div><div class="card"><h3>🏅 Broche</h3><p class="small">O alerta aparece ao registrar talentos no terceiro domingo consecutivo. Fora dessa sequência, o professor analisa.</p><div id="broochAlerts"></div><h4>Broches entregues</h4><div id="broochDelivered"></div></div></div><div id="efin" class="pane"><div id="ebdFin"></div></div><div id="rooms" class="pane"><div class="card miV64RoomManager" id="miV64RoomManager"><h3>🏫 Gerenciar salas da EBD</h3><p class="small">Nesta lista estão todas as salas com os botões <b>Editar</b> e <b>Excluir</b>. Para excluir, primeiro desvincule crianças, professores e acessos da sala.</p><div class="row"><div><label for="rn">Nome da nova sala</label><input id="rn" placeholder="Informe o nome da sala"></div><div><button type="button" class="primary" onclick="addRoom()">➕ Criar sala</button></div></div><div id="roomList" aria-live="polite"></div></div><div class="card"><h3>Vincular criança à sala</h3>
+<section id="ebd" class="page"><div class="hero"><h2>📚 Escola Bíblica Dominical</h2></div><div class="tabs"><button class="on" onclick="pane('tal',this)">⭐ Talentos</button><button onclick="pane('efin',this)">💰 Financeiro</button><button onclick="pane('rooms',this)">🏫 Salas</button><button onclick="pane('ebdCloseV64',this)">📅 Fechamento</button></div><div id="tal" class="pane open"><div class="card"><div class="row"><div><label>Data</label><input id="td" type="date" onchange="renderTalentTable()"></div><div><label>Sala</label><select id="tr" onchange="talKids()"></select></div><div><label id="talPersonLabel">Criança</label><select id="tk"></select></div></div><button class="soft" onclick="newKid('ebd')">➕ Criança não cadastrada</button><label>Talentos normais</label><div class="quick"><button onclick="tv.value=25">25</button><button onclick="tv.value=10">10</button><button onclick="tv.value=5">5</button></div><div class="row"><div><label>Valor editável (máx. 25)</label><input id="tv" type="number" value="25" max="25"></div><div><label>Extra</label><input id="te" type="number" value="0"></div><div><label>Motivo extra</label><input id="ter"></div></div><div class="row"><div><label>Oferta da criança (R$) — opcional</label><input id="talOfferAmount" type="text" inputmode="decimal" placeholder="Ex.: 5,30" oninput="updateOfferPreviewV61(this,'talOfferPreview')"><p class="small" id="talOfferPreview" role="status">Exemplo: 5,30 representa cinco reais e trinta centavos.</p><p class="small">A oferta é registrada por criança e enviada ao financeiro da EBD para conferência. Não exige permissão de financeiro.</p></div></div><button class="primary" onclick="talSave()">Registrar talentos e oferta</button><div id="talOfferMsg" class="small" role="status"></div></div><div class="card"><div id="talTable"></div><div id="talOfferRoomSummary"></div></div><div class="card"><h3>🏅 Broche</h3><p class="small">O alerta aparece ao registrar talentos no terceiro domingo consecutivo. Fora dessa sequência, o professor analisa.</p><div id="broochAlerts"></div><h4>Broches entregues</h4><div id="broochDelivered"></div></div></div><div id="efin" class="pane"><div id="ebdFin"></div></div><div id="rooms" class="pane"><div class="card miV64RoomManager" id="miV64RoomManager"><h3>🏫 Gerenciar salas da EBD</h3><p class="small">Nesta lista estão todas as salas com os botões <b>Editar</b> e <b>Excluir</b>. Para excluir, primeiro desvincule crianças, professores e acessos da sala.</p><div class="row"><div><label for="rn">Nome da nova sala</label><input id="rn" placeholder="Informe o nome da sala"></div><div><button type="button" class="primary" onclick="addRoom()">➕ Criar sala</button></div></div><div id="roomList" aria-live="polite"></div></div><div class="card" id="miV64LinkChildren"><h3>Vincular criança à sala</h3>
 <div class="row"><div><label for="roomKidLinkFilter">Situação da criança</label>
 <select id="roomKidLinkFilter" onchange="resetRoomKidChoice();searchRoomKid()">
 <option value="unassigned">Somente sem sala</option><option value="all">Todas as crianças</option><option value="assigned">Somente vinculadas</option>
@@ -828,67 +828,97 @@ function editRoom(i){let old=d.rooms[i],n=prompt('Novo nome da sala:',old);if(n=
 function delRoom(i){let r=d.rooms[i],usedKid=Object.values(d.ebdRooms).includes(r),usedTeacher=d.teachers.some(t=>t.room===r);if(usedKid||usedTeacher)return alert('Esta sala possui criança ou professor vinculado. Transfira os vínculos antes de excluir.');if(confirm(`Excluir a sala "${r}"?`)){d.rooms.splice(i,1);save()}}
 function addRoom(){let n=rn.value.trim();if(n&&!d.rooms.includes(n)){d.rooms.push(n);rn.value='';save()}}
 
-/* VINCULACAO_INLINE_EBD: a lista de crianças sem sala oferece a escolha da sala no próprio registro.
-   Mantém a rotina central de gravação e preserva o saldo inicial e o histórico. */
+/* VINCULACAO_INLINE_EBD: vínculo atômico individual na nuvem, sem regravar o cadastro todo. */
 let roomKidEditingId=null,roomKidDraftRoom='',roomKidDraftTalents='0',roomKidSaving=false,roomKidRefreshing=false;
+function roomKidRecords(){
+ return window.miAuthRoleV58==='developer'?(Array.isArray(d.kids)?d.kids:[]):
+  window.miAuthRoleV58==='coordinator'?(Array.isArray(d.registryKids)?d.registryKids:[]):[];
+}
+function roomKidCurrentRoom(child){
+ if(!child)return '';
+ const id=String(child.id);
+ const current=window.miAuthRoleV58==='developer'?d.ebdRooms?.[id]:d.registryRoomMap?.[id];
+ return String(current||child.room||'');
+}
+function roomKidCanAssign(){
+ const role=window.miAuthRoleV58;
+ return role==='developer'||(role==='coordinator'&&window.miLiveAccessV58?.permissions?.ebd===true);
+}
+function roomKidRevision(){
+ return window.miAuthRoleV58==='developer'?Number(window.miCloudState?.().revision):Number(d.revision);
+}
+function roomKidReport(message){
+ const globalReport=document.getElementById('roomKidSaveStatus');
+ const inlineReport=document.getElementById('roomKidInlineFeedback');
+ if(globalReport)globalReport.textContent=message;
+ if(inlineReport)inlineReport.textContent=message;
+}
 function resetRoomKidChoice(){
  if(roomKidSaving)return;
  roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';
 }
+async function roomKidReloadFromCloud(){
+ if(!window.miAuthTokenV58)throw Error('Sessão encerrada. Faça login novamente.');
+ if(window.miAuthRoleV58==='developer'){
+  const cloud=window.miCloudState?.();
+  if(!cloud?.connected||cloud.blocked||!cloud.saved)throw Error('Há dados locais pendentes ou conflito. Preserve-os antes de atualizar.');
+  if(typeof window.miCloudRefreshIfChanged!=='function')throw Error('Atualização da nuvem indisponível.');
+  return Boolean(await window.miCloudRefreshIfChanged());
+ }
+ if(window.miAuthRoleV58==='coordinator'&&roomKidCanAssign()){
+  if(!window.miV59CanReload?.())throw Error('Conclua primeiro as gravações pendentes desta sessão.');
+  if(typeof window.miV59ReloadStaff!=='function')throw Error('Atualização de cadastros indisponível.');
+  await window.miV59ReloadStaff();
+  return true;
+ }
+ throw Error('Seu perfil não tem permissão para vincular crianças à EBD.');
+}
 async function refreshRoomKidData(){
  const info=document.getElementById('roomKidSyncStatus'),btn=document.getElementById('roomKidRefreshButton');
  if(roomKidRefreshing||roomKidSaving)return;
- if(!window.miAuthTokenV58){if(info)info.textContent='Faça login para consultar os cadastros na nuvem.';return;}
- roomKidRefreshing=true;if(btn)btn.disabled=true;
+ roomKidRefreshing=true;
+ if(btn)btn.disabled=true;
  if(info)info.textContent='Consultando crianças na nuvem...';
  try{
-  let changed=false;
-  if(window.miAuthRoleV58==='developer'){
-   const state=window.miCloudState?.();
-   if(!state?.connected||state.blocked||!state.saved)throw Error('Existem gravações pendentes ou conflito. Seus dados locais serão preservados.');
-   if(typeof window.miCloudRefreshIfChanged!=='function')throw Error('Sincronização indisponível.');
-   changed=Boolean(await window.miCloudRefreshIfChanged());
-  }else{
-   if(!window.miV59CanReload?.())throw Error('Finalize primeiro as alterações pendentes.');
-   if(typeof window.miV59ReloadStaff!=='function')throw Error('Sincronização indisponível.');
-   await window.miV59ReloadStaff();changed=true;
-  }
+  const changed=await roomKidReloadFromCloud();
   searchRoomKid();
-  if(info)info.textContent=(changed?'Cadastro atualizado da nuvem.':'Consulta concluída: sem novas alterações.')+' Conferido às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
+  if(info)info.textContent=(changed?'Cadastros atualizados.':'Consulta concluída; nenhuma alteração nova.')+' Conferido às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
  }catch(err){
-  if(info)info.textContent='Não foi possível atualizar: '+(err?.message||'falha de conexão')+'. A lista pode estar desatualizada.';
+  if(info)info.textContent='Não foi possível atualizar: '+(err?.message||'falha de conexão')+'. Os dados exibidos podem estar desatualizados.';
  }finally{roomKidRefreshing=false;if(btn)btn.disabled=false;}
 }
 function openRoomKidEditor(id){
  if(roomKidSaving||roomKidRefreshing)return;
- const child=(d.kids||[]).find(k=>String(k.id)===String(id));
- if(!child||kidRoom(child)){searchRoomKid();return;}
+ const child=roomKidRecords().find(k=>String(k.id)===String(id));
+ if(!child||roomKidCurrentRoom(child)){searchRoomKid();return;}
  roomKidEditingId=String(child.id);
  roomKidDraftRoom='';roomKidDraftTalents='0';
+ roomKidReport('');
  searchRoomKid();
  document.getElementById('roomKidInlineSelect')?.focus();
 }
 function cancelRoomKidEditor(){
  if(roomKidSaving)return;
  resetRoomKidChoice();
+ roomKidReport('');
  searchRoomKid();
 }
 function searchRoomKid(){
  const box=document.getElementById('roomKidResults'),summary=document.getElementById('roomKidLinkSummary');
  if(!box)return;
  const filter=document.getElementById('roomKidLinkFilter')?.value||'unassigned';
- const all=Array.isArray(d.kids)?d.kids:[];
- const linked=all.filter(k=>Boolean(kidRoom(k))).length;
+ const all=roomKidRecords();
+ const linked=all.filter(k=>Boolean(roomKidCurrentRoom(k))).length;
  if(summary)summary.textContent=all.length+' cadastrada(s) • '+(all.length-linked)+' sem sala • '+linked+' vinculada(s).';
  const rooms=(Array.isArray(d.rooms)?d.rooms:[]).filter(r=>!isTeacherRoom(r));
  const options='<option value="">Selecione a sala...</option>'+rooms.map(r=>'<option value="'+esc(r)+'">'+esc(r)+'</option>').join('');
- const filtered=all.filter(k=>filter==='unassigned'?!kidRoom(k):filter==='assigned'?Boolean(kidRoom(k)):true);
- const ordered=filtered.sort((a,b)=>Number(Boolean(kidRoom(a)))-Number(Boolean(kidRoom(b)))||(a.name||'').localeCompare(b.name||'','pt-BR'));
+ const filtered=all.filter(k=>filter==='unassigned'?!roomKidCurrentRoom(k):filter==='assigned'?Boolean(roomKidCurrentRoom(k)):true);
+ const ordered=filtered.sort((a,b)=>Number(Boolean(roomKidCurrentRoom(a)))-Number(Boolean(roomKidCurrentRoom(b)))||(a.name||'').localeCompare(b.name||'','pt-BR'));
  const rows=ordered.slice(0,100);
  box.innerHTML=rows.map(k=>{
-  const id=esc(String(k.id)),room=kidRoom(k);
+  const id=esc(String(k.id)),room=roomKidCurrentRoom(k);
   const status=room?'<span class="miRoomLinkStatus miRoomLinked">VINCULADA: '+esc(room)+'</span>':
-    '<button type="button" class="miRoomLinkStatus miRoomFree miRoomAssignTrigger" data-room-child="'+id+'" aria-label="Selecionar sala para '+esc(k.name)+'"'+(!rooms.length||roomKidSaving||roomKidRefreshing?' disabled':'')+'>SEM SALA</button>';
+   '<button type="button" class="miRoomLinkStatus miRoomFree miRoomAssignTrigger" data-room-child="'+id+'" aria-label="Selecionar sala para '+esc(k.name)+'"'+(!rooms.length||roomKidSaving||roomKidRefreshing||!roomKidCanAssign()?' disabled':'')+'>SEM SALA</button>';
   let item='<div class="miRoomKidRow"><div class="miRoomKidLine"><span class="miRoomKidName"><b>'+esc(k.name)+'</b> — '+age(k.birth)+' anos</span>'+status+'</div>';
   if(!room&&roomKidEditingId===String(k.id)){
    item+='<div class="miRoomKidEditor"><label for="roomKidInlineSelect">Sala da criança</label><select id="roomKidInlineSelect"'+(!rooms.length?' disabled':'')+'>'+options+'</select>';
@@ -898,7 +928,7 @@ function searchRoomKid(){
   }
   return item+'</div>';
  }).join('')||(filter==='unassigned'?'Nenhuma criança sem sala.':filter==='assigned'?'Nenhuma criança vinculada.':'Nenhuma criança cadastrada.');
- if(ordered.length>rows.length)box.insertAdjacentHTML('beforeend','<p class="small">Exibindo '+rows.length+' de '+ordered.length+' crianças. Use o filtro para consultar a situação.</p>');
+ if(ordered.length>rows.length)box.insertAdjacentHTML('beforeend','<p class="small">Exibindo '+rows.length+' de '+ordered.length+' crianças.</p>');
  box.querySelectorAll('button[data-room-child]').forEach(btn=>btn.addEventListener('click',()=>openRoomKidEditor(btn.dataset.roomChild)));
  box.querySelectorAll('button[data-room-save]').forEach(btn=>btn.addEventListener('click',()=>{void saveRoomForKid(btn.dataset.roomSave)}));
  box.querySelectorAll('button.miRoomAssignCancel').forEach(btn=>btn.addEventListener('click',cancelRoomKidEditor));
@@ -906,106 +936,86 @@ function searchRoomKid(){
  if(selector){selector.value=roomKidDraftRoom;selector.addEventListener('change',()=>{roomKidDraftRoom=selector.value});}
  if(initial){initial.value=roomKidDraftTalents;initial.addEventListener('input',()=>{roomKidDraftTalents=initial.value});}
 }
+async function roomKidAssignRequest(childId,selected,initial,revision){
+ const token=window.miAuthTokenV58;
+ if(!token)throw Error('Sessão encerrada. Faça login novamente.');
+ const response=await fetch('https://jthxnjvqmvtydyfuqcct.supabase.co/rest/v1/rpc/v64_ebd_assign_child',{
+  method:'POST',
+  headers:{
+   'Content-Type':'application/json',
+   'apikey':'sb_publishable_bzWCtwbFj1B1WqSMdhl0GQ_VDCPqDRs',
+   'Authorization':'Bearer '+token
+  },
+  body:JSON.stringify({
+   p_child_id:childId,p_room:selected,p_initial_talents:initial,p_expected_revision:revision
+  }),cache:'no-store'
+ });
+ const body=await response.json().catch(()=>null);
+ if(!response.ok)throw Error(body?.message||body?.error||'Servidor recusou a gravação ('+response.status+').');
+ if(!body?.ok||String(body.child_id)!==childId||body.room!==selected||Number(body.revision)!==revision+1){
+  throw Error('Resposta de gravação inesperada. Atualize a lista e confira antes de tentar novamente.');
+ }
+ return body;
+}
 async function saveRoomForKid(id){
  if(roomKidSaving||roomKidRefreshing)return;
- const report={set textContent(message){
-  const globalReport=document.getElementById('roomKidSaveStatus');
-  const inlineReport=document.getElementById('roomKidInlineFeedback');
-  if(globalReport)globalReport.textContent=message;
-  if(inlineReport)inlineReport.textContent=message;
- }};
- // No celular, consultar o valor atual do seletor: o evento "change" pode não
- // ter sido recebido antes do toque em Salvar.
+ // No celular, o evento change do seletor pode chegar tarde. Ler o valor diretamente.
  const selected=String(document.getElementById('roomKidInlineSelect')?.value||roomKidDraftRoom||'').trim();
  const raw=String(document.getElementById('roomKidInlineTalents')?.value??roomKidDraftTalents??'0').trim();
  roomKidDraftRoom=selected;roomKidDraftTalents=raw;
  if(!selected||!d.rooms.includes(selected)||isTeacherRoom(selected)){
-  if(report)report.textContent='Selecione a sala da criança antes de salvar.';return;
+  roomKidReport('Selecione uma sala válida antes de salvar.');return;
  }
- if(!/^\d+$/.test(raw)||!Number.isSafeInteger(Number(raw))){
-  if(report)report.textContent='Saldo anterior inválido. Informe um número inteiro maior ou igual a zero.';return;
+ if(!/^\d+$/.test(raw)||!Number.isSafeInteger(Number(raw))||Number(raw)>1000000){
+  roomKidReport('Saldo anterior inválido. Informe um inteiro entre 0 e 1.000.000.');return;
  }
- if(window.miAuthRoleV58!=='developer'){
-  if(report)report.textContent='A vinculação desta tela exige o acesso do administrador.';return;
+ if(!roomKidCanAssign()){
+  roomKidReport('Seu perfil não tem permissão para vincular crianças à EBD.');return;
  }
- const first=(d.kids||[]).find(k=>String(k.id)===String(id));
- if(!first||kidRoom(first)){
-  if(report)report.textContent='A criança já tem uma sala ou não consta neste cadastro. Atualize a lista.';searchRoomKid();return;
- }
- const cloud=window.miCloudState?.();
- if(!window.miAuthTokenV58||!cloud?.connected||!cloud.saved||cloud.blocked){
-  if(report)report.textContent='Existem dados pendentes de gravação no aparelho. Preserve-os e resolva a sincronização antes de vincular.';return;
+ const childId=String(id),first=roomKidRecords().find(k=>String(k.id)===childId);
+ if(!first||roomKidCurrentRoom(first)){
+  roomKidReport('Criança não localizada ou já vinculada. Atualize a lista.');return;
  }
  roomKidSaving=true;
- let serverConfirmed=false;
- const childId=String(id);
- const childName=first.name;
- if(report)report.textContent='Conferindo o cadastro e gravando na nuvem...';
+ let committed=false;
+ roomKidReport('Conferindo o cadastro na nuvem...');
  try{
-  // Nunca alterar a memória local antes de confirmar a gravação no Supabase.
-  await window.miCloudRefreshIfChanged?.();
-  const current=window.miCloudState?.();
-  if(!current?.connected||current.blocked||!current.saved||!Number.isSafeInteger(Number(current.revision))){
-   throw Error('Dados locais pendentes ou versão de nuvem indisponível.');
-  }
-  const liveKid=(d.kids||[]).find(k=>String(k.id)===childId);
-  if(!liveKid)throw Error('Criança não encontrada no cadastro atualizado.');
-  if(kidRoom(liveKid))throw Error('A criança já foi vinculada à sala '+kidRoom(liveKid)+'.');
-  if(!d.rooms.includes(selected)||isTeacherRoom(selected))throw Error('Esta sala não está mais disponível.');
-
-  const next=JSON.parse(JSON.stringify(d));
-  const changedKid=next.kids.find(k=>String(k.id)===childId);
-  changedKid.initialTalents=Number(raw);
-  next.ebdRooms=next.ebdRooms||{};
-  next.ebdRooms[childId]=selected;
-  next.roomLinks=Array.isArray(next.roomLinks)?next.roomLinks:[];
-  next.roomLinks.push({
-   id:Date.now()*1000+Math.floor(Math.random()*1000),
-   kid:childId,room:selected,date:now()
-  });
-  const revision=Number(current.revision),token=window.miAuthTokenV58;
-  if(!token)throw Error('Sessão encerrada. Entre novamente para salvar.');
-  const response=await fetch('https://jthxnjvqmvtydyfuqcct.supabase.co/rest/v1/rpc/save_v58_state',{
-   method:'POST',
-   headers:{
-    'Content-Type':'application/json',
-    'apikey':'sb_publishable_bzWCtwbFj1B1WqSMdhl0GQ_VDCPqDRs',
-    'Authorization':'Bearer '+token
-   },
-   body:JSON.stringify({p_data:next,p_expected_revision:revision}),cache:'no-store'
-  });
-  if(!response.ok){
-   const payload=await response.json().catch(()=>({}));
-   throw Error(payload.message||payload.error||'Servidor recusou a gravação ('+response.status+').');
-  }
-  const savedRevision=Number(await response.json());
-  if(savedRevision!==revision+1)throw Error('Servidor retornou uma revisão inesperada. Atualize para conferir.');
-  serverConfirmed=true;
-  if(report)report.textContent=childName+': salvo no Supabase; atualizando a lista...';
-  // Somente o estado validado pelo servidor entra na tela.
-  await window.miCloudRefreshIfChanged?.();
-  const confirmedKid=(d.kids||[]).find(k=>String(k.id)===childId);
-  const synced=window.miCloudState?.();
-  if(!synced?.saved||!confirmedKid||kidRoom(confirmedKid)!==selected||Number(synced.revision)<savedRevision){
-   throw Error('A gravação foi confirmada, mas a lista ainda não sincronizou.');
-  }
-  roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';
-  if(report)report.textContent=childName+' — vínculo com '+selected+' confirmado no Supabase.';
- }catch(err){
-  // Se a resposta da gravação falhou, a operação pode ter sido concluída:
-  // conferir a nuvem antes de exibir erro e nunca reenviar automaticamente.
-  if(!serverConfirmed&&window.miCloudState?.().saved){
+  for(let attempt=0;attempt<2;attempt++){
+   await roomKidReloadFromCloud();
+   const fresh=roomKidRecords().find(k=>String(k.id)===childId);
+   if(!fresh)throw Error('Criança não encontrada no cadastro atualizado.');
+   if(roomKidCurrentRoom(fresh))throw Error('Esta criança já foi vinculada à sala '+roomKidCurrentRoom(fresh)+'.');
+   if(!d.rooms.includes(selected)||isTeacherRoom(selected))throw Error('A sala selecionada não está mais disponível.');
+   const revision=roomKidRevision();
+   if(!Number.isSafeInteger(revision))throw Error('Versão da nuvem indisponível.');
+   roomKidReport('Gravando vínculo na nuvem...');
    try{
-    await window.miCloudRefreshIfChanged?.();
-    const checked=(d.kids||[]).find(k=>String(k.id)===childId);
-    if(checked&&kidRoom(checked)===selected){
-     serverConfirmed=true;roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';
-    }
+    await roomKidAssignRequest(childId,selected,Number(raw),revision);
+    committed=true;
+    break;
+   }catch(err){
+    if(attempt===0&&String(err?.message||'').includes('REVISION_CONFLICT'))continue;
+    throw err;
+   }
+  }
+  if(!committed)throw Error('Não foi possível confirmar o salvamento.');
+  roomKidReport('Gravado no servidor. Atualizando a lista...');
+  await roomKidReloadFromCloud();
+  const after=roomKidRecords().find(k=>String(k.id)===childId);
+  if(!after||roomKidCurrentRoom(after)!==selected)throw Error('O servidor confirmou, mas a lista ainda não foi atualizada.');
+  roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';
+  roomKidReport(first.name+' — vínculo com '+selected+' confirmado no Supabase.');
+ }catch(err){
+  // Se a resposta falhar depois da gravação, conferir o estado real antes de permitir novo envio.
+  if(!committed){
+   try{
+    await roomKidReloadFromCloud();
+    const after=roomKidRecords().find(k=>String(k.id)===childId);
+    if(after&&roomKidCurrentRoom(after)===selected){committed=true;roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';}
    }catch(_){}
   }
-  if(report)report.textContent=serverConfirmed?
-   childName+' — vínculo registrado na nuvem. Se ainda aparecer sem sala, toque em Atualizar cadastros da nuvem.':
-   'Não foi possível confirmar o vínculo: '+(err?.message||'falha de conexão')+'. Nenhuma alteração local foi gravada.';
+  roomKidReport(committed?first.name+' — vínculo registrado no Supabase; se a lista não atualizar, use Atualizar cadastros da nuvem.':
+   'Não foi possível salvar o vínculo: '+(err?.message||'falha de conexão')+'.');
  }finally{
   roomKidSaving=false;
   searchRoomKid();
@@ -2125,7 +2135,7 @@ refresh();
   const panel=elt('rooms');if(!panel)return;
   const isCoordinator=rs()==='coordinator'&&eligible();
   const cards=[...panel.children].filter(el=>el.classList.contains('card'));
-  cards.forEach(card=>{card.hidden=isCoordinator&&!['miV64RoomManager','miV64YearTransfer','miV64RoomConference'].includes(card.id)});
+  cards.forEach(card=>{card.hidden=isCoordinator&&!['miV64RoomManager','miV64LinkChildren','miV64YearTransfer','miV64RoomConference'].includes(card.id)});
  };
  const oldAdd=window.addRoom,oldEdit=window.editRoom,oldDelete=window.delRoom;
  window.transferAllRoomKids=transferKidsV642;
