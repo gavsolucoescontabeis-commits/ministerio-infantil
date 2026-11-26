@@ -887,10 +887,9 @@ function searchRoomKid(){
  const rows=ordered.slice(0,100);
  box.innerHTML=rows.map(k=>{
   const id=esc(String(k.id)),room=kidRoom(k);
-  const status=room?'<span class="miRoomLinkStatus miRoomLinked">VINCULADA: '+esc(room)+'</span>':'<span class="miRoomLinkStatus miRoomFree">SEM SALA</span>';
-  let item='<div class="miRoomKidRow"><div class="miRoomKidLine"><span class="miRoomKidName"><b>'+esc(k.name)+'</b> — '+age(k.birth)+' anos</span>'+status;
-  if(!room)item+='<button type="button" class="soft miRoomAssignTrigger" data-room-child="'+id+'"'+(!rooms.length||roomKidSaving?' disabled':'')+'>Selecionar sala</button>';
-  item+='</div>';
+  const status=room?'<span class="miRoomLinkStatus miRoomLinked">VINCULADA: '+esc(room)+'</span>':
+    '<button type="button" class="miRoomLinkStatus miRoomFree miRoomAssignTrigger" data-room-child="'+id+'" aria-label="Selecionar sala para '+esc(k.name)+'"'+(!rooms.length||roomKidSaving||roomKidRefreshing?' disabled':'')+'>SEM SALA</button>';
+  let item='<div class="miRoomKidRow"><div class="miRoomKidLine"><span class="miRoomKidName"><b>'+esc(k.name)+'</b> — '+age(k.birth)+' anos</span>'+status+'</div>';
   if(!room&&roomKidEditingId===String(k.id)){
    item+='<div class="miRoomKidEditor"><label for="roomKidInlineSelect">Sala da criança</label><select id="roomKidInlineSelect"'+(!rooms.length?' disabled':'')+'>'+options+'</select>';
    item+='<details class="miRoomKidTalents"><summary>Saldo anterior de talentos (opcional)</summary><label for="roomKidInlineTalents">Saldo acumulado antes do sistema</label><input id="roomKidInlineTalents" type="number" min="0" step="1" inputmode="numeric" value="'+esc(roomKidDraftTalents)+'"></details>';
@@ -949,7 +948,12 @@ async function saveRoomForKid(id){
  }catch(err){
   if(report)report.textContent='Vínculo não concluído: '+(err?.message||'erro inesperado')+'.';
   searchRoomKid();
- }finally{roomKidSaving=false;}
+ }finally{
+  roomKidSaving=false;
+  // Durante save(), render() redesenha os botões desabilitados.
+  // Após a confirmação, a lista deve reabilitar as outras crianças sem troca de filtro.
+  searchRoomKid();
+ }
 }
 function refreshRoomTransfer(){let a=E('transferFrom'),b=E('transferTo');if(!a||!b)return;let from=a.value,to=b.value,opts='<option value="">Selecione...</option>'+d.rooms.filter(x=>!isTeacherRoom(x)).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');a.innerHTML=b.innerHTML=opts;if(d.rooms.includes(from))a.value=from;if(d.rooms.includes(to))b.value=to;previewRoomTransfer();let log=E('transferHistory'),history=d.roomTransfers||[];log.innerHTML=history.length?history.slice(-8).reverse().map(x=>`<p>${esc(brdate(x.date))}: ${esc(x.from)} → ${esc(x.to)} (${x.count} criança(s))</p>`).join(''):'Nenhuma transferência realizada.'}
 function previewRoomTransfer(){let from=E('transferFrom')?.value,to=E('transferTo')?.value,box=E('transferPreview');if(!box)return;if(!from||!to){box.textContent='Selecione a sala de origem e a de destino.';return}if(roomKey(from)===roomKey(to)){box.textContent='Escolha duas salas diferentes.';return}let kids=d.kids.filter(k=>roomKey(kidRoom(k))===roomKey(from));if(!kids.length){box.textContent='Nenhuma criança vinculada à sala de origem.';return}box.innerHTML=`<p><b>${kids.length} criança(s)</b> de ${esc(from)} para ${esc(to)}.</p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="transferSelectAll" checked onchange="toggleAllTransferKids(this.checked)" style="width:auto"> Marcar todas</label><div class="listWrap" style="max-height:260px;overflow:auto">${kids.map(k=>`<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" class="transferKidCheck" value="${esc(String(k.id))}" checked onchange="updateTransferSelectionCount()" style="width:auto"><span>${esc(k.name)}</span></label>`).join('')}</div><p id="transferSelectionCount" class="small"></p>`;updateTransferSelectionCount()}
@@ -2010,7 +2014,7 @@ refresh();
 #roomKidResults .miRoomLinkStatus{font-size:12px;font-weight:800;border-radius:8px;padding:6px 9px}
 #roomKidResults .miRoomFree{background:#e8f6ec;color:#145e34}
 #roomKidResults .miRoomLinked{background:#fff0ce;color:#7b4b04}
-#roomKidResults .miRoomAssignTrigger{min-height:40px}
+#roomKidResults .miRoomAssignTrigger{min-height:40px;min-width:92px;border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:800}#roomKidResults .miRoomAssignTrigger:hover:not(:disabled),#roomKidResults .miRoomAssignTrigger:focus-visible{outline:2px solid #145e34;outline-offset:2px;background:#d6f0df}#roomKidResults .miRoomAssignTrigger:disabled{opacity:.55;cursor:not-allowed}
 #roomKidResults .miRoomKidEditor{margin-top:12px;padding:12px;border:1px solid #d7e3ea;border-radius:9px;background:#f6fbff}
 #roomKidResults .miRoomKidEditor label{display:block;margin:7px 0;font-weight:700}
 #roomKidResults .miRoomKidEditor select,#roomKidResults .miRoomKidEditor input{width:100%;max-width:390px;min-height:40px;box-sizing:border-box}
