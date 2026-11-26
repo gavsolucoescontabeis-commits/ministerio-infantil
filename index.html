@@ -893,6 +893,7 @@ function searchRoomKid(){
   if(!room&&roomKidEditingId===String(k.id)){
    item+='<div class="miRoomKidEditor"><label for="roomKidInlineSelect">Sala da criança</label><select id="roomKidInlineSelect"'+(!rooms.length?' disabled':'')+'>'+options+'</select>';
    item+='<details class="miRoomKidTalents"><summary>Saldo anterior de talentos (opcional)</summary><label for="roomKidInlineTalents">Saldo acumulado antes do sistema</label><input id="roomKidInlineTalents" type="number" min="0" step="1" inputmode="numeric" value="'+esc(roomKidDraftTalents)+'"></details>';
+   item+='<p id="roomKidInlineFeedback" class="small miRoomKidFeedback" role="status" aria-live="polite"></p>';
    item+='<div class="miRoomKidActions"><button type="button" class="green miRoomAssignSave" data-room-save="'+id+'"'+(roomKidSaving?' disabled':'')+'>Salvar vínculo</button><button type="button" class="soft miRoomAssignCancel">Cancelar</button></div></div>';
   }
   return item+'</div>';
@@ -907,7 +908,12 @@ function searchRoomKid(){
 }
 async function saveRoomForKid(id){
  if(roomKidSaving||roomKidRefreshing)return;
- const report=document.getElementById('roomKidSaveStatus');
+ const report={set textContent(message){
+  const globalReport=document.getElementById('roomKidSaveStatus');
+  const inlineReport=document.getElementById('roomKidInlineFeedback');
+  if(globalReport)globalReport.textContent=message;
+  if(inlineReport)inlineReport.textContent=message;
+ }};
  // No celular, consultar o valor atual do seletor: o evento "change" pode não
  // ter sido recebido antes do toque em Salvar.
  const selected=String(document.getElementById('roomKidInlineSelect')?.value||roomKidDraftRoom||'').trim();
@@ -2071,7 +2077,7 @@ refresh();
 #roomKidResults .miRoomKidTalents{margin:12px 0;color:#263343}
 #roomKidResults .miRoomKidTalents summary{cursor:pointer;font-weight:650}
 #roomKidResults .miRoomKidActions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-#roomKidResults .miRoomKidActions button{min-height:42px}
+#roomKidResults .miRoomKidActions button{min-height:42px}#roomKidResults .miRoomKidFeedback{font-weight:700;margin:8px 0}
 @media(max-width:550px){#roomKidResults .miRoomKidLine{align-items:stretch;flex-direction:column}#roomKidResults .miRoomKidLine button{width:100%}#roomKidResults .miRoomKidActions button{flex:1}}
 </style><style id="mi-v64-views">#rooms>.card[hidden],#ebd .tabs button[hidden]{display:none!important}.miV64RoomManager{border:2px solid #29a9df}.miV64RoomGrid{display:grid;gap:8px}.miV64RoomRow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #d7e3ea;border-radius:10px;padding:12px;background:white}.miV64RoomName{min-width:0;overflow-wrap:anywhere;flex:1}.miV64RoomActions{display:flex;gap:8px;flex-wrap:wrap}.miV64RoomActions button{min-width:100px;padding:11px 14px}#ebdCloseV64 .listWrap{overflow-x:auto}#ebdCloseV64 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#ebdCloseV64 td,#ebdCloseV64 th{padding:8px;border-bottom:1px solid #ddd}#ebdCloseV64 table{width:100%;border-collapse:collapse}.miV64Roster{border:1px solid #d7e3ea;padding:10px 12px;margin:8px 0;border-radius:9px;background:white}.miV64Roster summary{cursor:pointer;font-weight:700}.miV64Roster ol{padding-left:26px;margin-bottom:4px}.miV64Roster li{padding:4px 0}@media(max-width:550px){.miV64RoomRow{align-items:stretch;flex-direction:column;gap:10px}.miV64RoomActions button{flex:1;min-width:0}.miV64RoomActions{width:100%}}</style><script id="mi-v64-logic">(function v64Boot(){
  const BASE='https://jthxnjvqmvtydyfuqcct.supabase.co/rest/v1/rpc/';
