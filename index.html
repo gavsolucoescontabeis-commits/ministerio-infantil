@@ -934,7 +934,7 @@ async function saveRoomForKid(id){
   d.ebdRooms[kid.id]=selected;
   d.roomLinks=d.roomLinks||[];
   d.roomLinks.push({id:Date.now(),kid:String(kid.id),room:selected,date:now()});
-  resetRoomKidChoice();
+  roomKidEditingId=null;roomKidDraftRoom='';roomKidDraftTalents='0';
   if(report)report.textContent=childName+': aguardando confirmação da nuvem...';
   save();
   // Não chamar de salvo enquanto o Supabase não confirmar a mesma revisão do estado.
