@@ -885,7 +885,14 @@ async function refreshRoomKidData(){
   if(info)info.textContent=(changed?'Cadastros atualizados.':'Consulta concluída; nenhuma alteração nova.')+' Conferido às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
  }catch(err){
   if(info)info.textContent='Não foi possível atualizar: '+(err?.message||'falha de conexão')+'. Os dados exibidos podem estar desatualizados.';
- }finally{roomKidRefreshing=false;if(btn)btn.disabled=false;}
+ }finally{
+  roomKidRefreshing=false;
+  if(btn)btn.disabled=false;
+  // Uma atualização de estado ocorrida enquanto roomKidRefreshing=true
+  // deixa os botões SEM SALA renderizados com disabled. Recriar a lista
+  // depois de liberar a trava é obrigatório, mesmo em erro de conexão.
+  searchRoomKid();
+ }
 }
 function openRoomKidEditor(id){
  if(roomKidSaving||roomKidRefreshing)return;
