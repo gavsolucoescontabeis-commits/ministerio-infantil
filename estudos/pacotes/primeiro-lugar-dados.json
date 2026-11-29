@@ -28,7 +28,8 @@
       "duas caixas ou cestos (um com objetos ou figuras de produtos, outro com cartões de atitudes)",
       "papéis/cartões com água, alimento, brinquedo, roupas, ajuda e gratidão",
       "lápis de cor, tesoura sem ponta (opcional)",
-      "cartões de fala para três participantes na dramatização"
+      "cartões de fala para três participantes na dramatização",
+      "controle de videogame e boneca (opcionais, para a dinâmica do material de referência; usar sem associar objetos a meninos ou meninas)"
     ],
     "moment1": [
       {
@@ -44,12 +45,17 @@
       {
         "heading": "Conectados com a Palavra · consumismo",
         "minutes": "6 min",
-        "guide": "Mostre duas caixas: uma com figuras de coisas compráveis e outra com atitudes que não se compram (amizade, oração, gratidão e cuidado). Explique que comprar o necessário é normal; consumismo é quando o desejo de comprar mais e mais passa a dominar nosso coração."
+        "guide": "Mostre duas caixas: uma com figuras de coisas compráveis e outra com atitudes que não se compram (amizade, oração, gratidão e cuidado). Explique que comprar o necessário é normal; consumismo é quando o desejo de comprar mais e mais passa a dominar nosso coração. O manual utiliza o personagem pedagógico 'Sr. Ovídio' para explorar o assunto; ele pode aparecer como recurso ilustrativo, mas não faz parte do texto bíblico."
       },
       {
         "heading": "A parábola do rico sem juízo",
         "minutes": "12 min",
         "guide": "Leia Lucas 12:13–21 na Bíblia e use a dramatização abaixo. Depois leia Lucas 12:22–34 e Mateus 6:33 para falar de confiança e prioridade."
+      },
+      {
+        "heading": "Desafio do dia · quero ou preciso?",
+        "minutes": "4 min",
+        "guide": "Retome a lição prática do material fotografado: mostre um controle de videogame e uma boneca (ou figuras dos dois). Pergunte: 'É errado brincar? E querer comprar sempre mais?' Conversem sobre propaganda, vontade, necessidade e gratidão. Não atribua um objeto somente a meninos ou meninas."
       },
       {
         "heading": "Conectados com Deus",
@@ -58,7 +64,7 @@
       }
     ],
     "drama": {
-      "note": "As falas abaixo são uma adaptação teatral. O trabalhador é um personagem de apoio inventado para a encenação; Jesus não o menciona na parábola. As palavras de Deus são paráfrase do ensino de Lucas 12:20, não citação literal.",
+      "note": "As falas abaixo são uma adaptação teatral. O trabalhador é um personagem de apoio inventado para a encenação; Jesus não o menciona na parábola. As palavras de Deus são paráfrase do ensino de Lucas 12:20, não citação literal. O 'Sr. Ovídio', citado no manual, também é apenas um recurso pedagógico, nunca personagem das Escrituras.",
       "roles": [
         "Narrador",
         "Homem rico",
@@ -96,6 +102,11 @@
         "heading": "Conectados com o grupo · conversa",
         "minutes": "5 min",
         "guide": "Pergunte: 'O homem era condenado por ter uma colheita grande ou por depositar nela toda a sua segurança?'. Para 5–6 anos, compare gratidão e egoísmo por meio de exemplos; para 7–9, releia Lucas 12:15, 20–21."
+      },
+      {
+        "heading": "Conectados com a célula · atividade em grupo",
+        "minutes": "5 min",
+        "guide": "Organize pequenos grupos para classificar situações de consumo: necessário, desejado, pressão da propaganda e atitude generosa. Os objetos do controle de videogame e da boneca são exemplos; não os trate como símbolos de pecado."
       },
       {
         "heading": "Caderno da criança",
