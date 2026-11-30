@@ -42,17 +42,32 @@ function summary(list){
  if(!stats)return;
  stats.replaceChildren();
  const counters=[
-  ['Pessoas',list.length],
-  ['Vencidas',list.filter(x=>x.status==='expired').length],
-  ['Sem certidão',list.filter(x=>x.status==='missing').length],
-  ['Para conferir',list.filter(x=>x.status==='unverified').length],
-  ['Até 30 dias',list.filter(x=>['due15','due30'].includes(x.status)).length],
-  ['Regulares',list.filter(x=>x.status==='regular').length],
-  ['Menores (dispensados)',list.filter(x=>x.status==='minor').length]
+  ['Pessoas',list.length,'all'],
+  ['Vencidas',list.filter(x=>x.status==='expired').length,'expired'],
+  ['Sem certidão',list.filter(x=>x.status==='missing').length,'missing'],
+  ['Para conferir',list.filter(x=>x.status==='unverified').length,'unverified'],
+  ['Até 30 dias',list.filter(x=>['due15','due30'].includes(x.status)).length,'due30all'],
+  ['Regulares',list.filter(x=>x.status==='regular').length,'regular'],
+  ['Menores (dispensados)',list.filter(x=>x.status==='minor').length,'minor']
  ];
- counters.forEach(([label,n])=>{
-  const item=mk('div','miV647Metric');
+ counters.forEach(([label,n,filter])=>{
+  const item=mk('button','miV647Metric miV647MetricButton');
+  item.type='button';
+  item.dataset.certFilter=filter;
+  item.setAttribute('aria-pressed',String((el('miV647CertFilter')?.value||'all')===filter));
+  item.setAttribute('aria-label',label+': '+n+' pessoa(s). Mostrar nomes.');
+  item.title='Mostrar as pessoas desta situação';
   item.append(mk('strong','',n),mk('span','',label));
+  item.addEventListener('click',()=>{
+   // Indicadores contam todas as áreas autorizadas: limpar filtros anteriores
+   // para que a relação de nomes corresponda exatamente ao total indicado.
+   const picker=el('miV647CertFilter'),areaPicker=el('miV647CertArea'),search=el('miV647CertSearch');
+   if(picker)picker.value=filter;
+   if(areaPicker)areaPicker.value='all';
+   if(search)search.value='';
+   render();
+   el('miV647CertInfo')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+  });
   stats.appendChild(item);
  });
 }
@@ -60,7 +75,7 @@ function filtered(){
  const filter=el('miV647CertFilter')?.value||'all',a=el('miV647CertArea')?.value||'all';
  const search=term(el('miV647CertSearch')?.value.trim());
  return rows.filter(x=>
-   (filter==='all'||(filter==='action'?!['regular','minor'].includes(x.status):x.status===filter))&&
+   (filter==='all'||(filter==='action'?!['regular','minor'].includes(x.status):filter==='due30all'?['due15','due30'].includes(x.status):x.status===filter))&&
    (a==='all'||x.area===a)&&
    (!search||term(x.name).includes(search)||term(x.role).includes(search))
  );
@@ -88,7 +103,12 @@ function render(){
  if(!entries)return;
  entries.replaceChildren();
  summary(rows);
- info.textContent='Referência: '+date(asOf)+' • Exibindo '+shown.length+' de '+rows.length+' pessoas autorizadas.';
+ const active=el('miV647CertFilter')?.value||'all';
+ document.querySelectorAll('#miV647CertStats .miV647MetricButton').forEach(button=>{
+  button.setAttribute('aria-pressed',String(button.dataset.certFilter===active));
+ });
+ const label=active==='due30all'?'Vencem em até 30 dias':active==='all'?'Todas as situações':meta[active]?.label||'Situação selecionada';
+ info.textContent='Referência: '+date(asOf)+' • '+label+' • Exibindo '+shown.length+' de '+rows.length+' pessoas autorizadas.';
  if(!shown.length){entries.append(mk('p','small','Nenhum cadastro encontrado para estes filtros.'));return}
  shown.forEach(item=>{
   const cfg=meta[item.status]||meta.missing;
