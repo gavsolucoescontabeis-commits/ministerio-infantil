@@ -15,7 +15,7 @@ const meta={
  due30:{label:'Vence em 16 a 30 dias',icon:'🟡',detail:'Planejar renovação'},
  regular:{label:'Regular',icon:'🟢',detail:'Autenticidade conferida e dentro da validade'}
 };
-let rows=[],asOf=null,hasData=false,admin=false,loading=false;
+let rows=[],asOf=null,hasData=false,admin=false,loading=false,detailsOpen=false;
 const allowed=()=>{
  const role=window.miAuthRoleV58,live=window.miLiveAccessV58;
  if(role==='developer')return true;
@@ -35,7 +35,7 @@ function visibility(){
  const panel=el('miV647CertReport');
  if(!panel)return;
  panel.hidden=!allowed();
- if(panel.hidden){hasData=false;rows=[];el('miV647CertEntries')?.replaceChildren();}
+ if(panel.hidden){hasData=false;rows=[];detailsOpen=false;const details=el('miV647CertDetails');if(details)details.hidden=true;el('miV647CertEntries')?.replaceChildren();}
 }
 function summary(list){
  const stats=el('miV647CertStats');
@@ -59,6 +59,7 @@ function summary(list){
   item.title='Mostrar as pessoas desta situação';
   item.append(mk('strong','',n),mk('span','',label));
   item.addEventListener('click',()=>{
+   detailsOpen=true;
    // Indicadores contam todas as áreas autorizadas: limpar filtros anteriores
    // para que a relação de nomes corresponda exatamente ao total indicado.
    const picker=el('miV647CertFilter'),areaPicker=el('miV647CertArea'),search=el('miV647CertSearch');
@@ -99,10 +100,13 @@ async function copyReminder(item,button){
 }
 function render(){
  if(!hasData)return;
- const shown=filtered(),entries=el('miV647CertEntries'),info=el('miV647CertInfo');
+ const details=el('miV647CertDetails'),entries=el('miV647CertEntries'),info=el('miV647CertInfo');
  if(!entries)return;
- entries.replaceChildren();
  summary(rows);
+ if(details)details.hidden=!detailsOpen;
+ if(!detailsOpen){entries.replaceChildren();if(info)info.textContent='';return;}
+ const shown=filtered();
+ entries.replaceChildren();
  const active=el('miV647CertFilter')?.value||'all';
  document.querySelectorAll('#miV647CertStats .miV647MetricButton').forEach(button=>{
   button.setAttribute('aria-pressed',String(button.dataset.certFilter===active));
@@ -198,6 +202,9 @@ function printReport(){
 window.miV647CertificateRefreshVisibility=visibility;
 window.miV647ReportOpen=()=>{
  visibility();
+ detailsOpen=false;
+ const detail=el('miV647CertDetails');
+ if(detail)detail.hidden=true;
  if(allowed()&&!hasData)refresh();
 };
 function init(){
@@ -206,10 +213,17 @@ function init(){
  el('miV647CertSearch')?.addEventListener('input',render);
  el('miV647CertFilter')?.addEventListener('change',render);
  el('miV647CertArea')?.addEventListener('change',render);
+ el('miV647CertCloseList')?.addEventListener('click',()=>{
+  detailsOpen=false;
+  const details=el('miV647CertDetails');
+  if(details)details.hidden=true;
+  render();
+  el('miV647CertStats')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+ });
  el('miV647CertCSV')?.addEventListener('click',exportCSV);
  el('miV647CertPrint')?.addEventListener('click',printReport);
  window.addEventListener('mi-auth-ready',()=>{
-  hasData=false;rows=[];visibility();
+  hasData=false;rows=[];detailsOpen=false;visibility();
   if(document.getElementById('reports')?.classList.contains('show'))refresh();
  });
  visibility();
