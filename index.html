@@ -215,7 +215,7 @@
 .miV647CertHeading button{min-height:44px}
 .miV647Stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
 .miV647Metric{background:#f4f9fd;border:1px solid #d4e2ed;border-radius:10px;padding:12px 9px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.miV647Metric strong{font-size:23px;color:#143c57;font-variant-numeric:tabular-nums}
+.miV647MetricButton{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s;appearance:none}.miV647MetricButton:hover{background:#e4f3fc;border-color:#398fc5}.miV647MetricButton:focus-visible{outline:3px solid #1976b5;outline-offset:2px}.miV647MetricButton[aria-pressed="true"]{border-color:#16669d;background:#e4f1fb;box-shadow:inset 0 0 0 1px #16669d}.miV647Metric strong{font-size:23px;color:#143c57;font-variant-numeric:tabular-nums}
 .miV647Metric span{font-size:12px;line-height:1.35;color:#52667b}
 .miV647Filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:11px;margin:15px 0}
 .miV647Filters label{display:block;font-weight:700;font-size:13px;margin:0 0 5px}
@@ -367,7 +367,7 @@
 <div id="miV647CertStats" class="miV647Stats" aria-label="Resumo de vencimentos"></div>
 <div class="miV647Filters">
 <div><label for="miV647CertSearch">Pesquisar pessoa</label><input type="search" id="miV647CertSearch" placeholder="Digite parte do nome" autocomplete="off"></div>
-<div><label for="miV647CertFilter">Situação</label><select id="miV647CertFilter"><option value="all">Todas</option><option value="action">Pendentes e a renovar</option><option value="expired">Vencidas</option><option value="missing">Sem certidão</option><option value="unverified">Aguardando conferência</option><option value="due15">Até 15 dias</option><option value="due30">16 a 30 dias</option><option value="regular">Regulares</option><option value="minor">Dispensados — menores</option></select></div>
+<div><label for="miV647CertFilter">Situação</label><select id="miV647CertFilter"><option value="all">Todas</option><option value="action">Pendentes e a renovar</option><option value="expired">Vencidas</option><option value="missing">Sem certidão</option><option value="unverified">Aguardando conferência</option><option value="due15">Até 15 dias</option><option value="due30">16 a 30 dias</option><option value="due30all">Até 30 dias (total)</option><option value="regular">Regulares</option><option value="minor">Dispensados — menores</option></select></div>
 <div><label for="miV647CertArea">Área</label><select id="miV647CertArea"><option value="all">Todas autorizadas</option><option value="ebd">EBD</option><option value="net">Rede de Crianças</option></select></div></div>
 <div class="miV647Toolbar"><button id="miV647CertCSV" type="button" class="soft">⬇️ Exportar planilha CSV</button><button id="miV647CertPrint" type="button" class="soft">🖨️ Imprimir relatório</button></div>
 <p id="miV647CertMessage" class="small" role="status">Selecione Atualizar para consultar as certidões.</p>
@@ -2076,7 +2076,7 @@ const observer=new MutationObserver(refresh);observer.observe(document.getElemen
 refresh();
 })();</script>
 <script src="./staff-pending.js?v=20261029-aprovacao-simplificada" defer></script>
-<script src="./cert-report-v64-7.js?v=20261025-menores-certidoes" defer></script>\n<script src="./auto-update.js?v=20261021-no-auto-reload" defer></script>
+<script src="./cert-report-v64-7.js?v=20261130-resumo-clicavel" defer></script>\n<script src="./auto-update.js?v=20261021-no-auto-reload" defer></script>
 <script id="mi-pwa-script">if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('Instalação PWA indisponível',e));</script>
 <style id="mi-room-link-inline">
 #roomKidLinkSummary{padding:7px 0;font-weight:700}
